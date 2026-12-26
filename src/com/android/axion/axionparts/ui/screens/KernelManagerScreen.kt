@@ -122,7 +122,26 @@ fun KernelManagerScreen(
 
 @Composable
 private fun MainPage(state: KernelManagerState, onOpen: (Page) -> Unit) {
-    if (state.hasProfiles) {
+    if (state.off) {
+        PreferenceGroup {
+            item {
+                ClickablePreference(
+                    title = stringResource(R.string.kernel_off_title),
+                    summary = stringResource(R.string.kernel_off_summary),
+                    onClick = {},
+                )
+            }
+            item {
+                ClickablePreference(
+                    title = stringResource(R.string.kernel_off_undo),
+                    summary = stringResource(R.string.kernel_off_undo_summary),
+                    onClick = { state.save(AxKernelManager.SETTING_OFF, null) },
+                )
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+    }
+    if (state.hasProfiles && !state.off) {
         val chosen = state.profile
         val profiles = PROFILES + AxKernelManager.PROFILE_CUSTOM
         PreferenceGroup {
@@ -149,7 +168,7 @@ private fun MainPage(state: KernelManagerState, onOpen: (Page) -> Unit) {
 
     var confirmReset by remember { mutableStateOf(false) }
     PreferenceGroup {
-        if (state.hasProfiles) {
+        if (state.hasProfiles && !state.off) {
             item {
                 ClickablePreference(
                     title = stringResource(R.string.kernel_app_profiles),
@@ -158,7 +177,7 @@ private fun MainPage(state: KernelManagerState, onOpen: (Page) -> Unit) {
                 )
             }
         }
-        if (state.hasAdvanced) {
+        if (state.hasAdvanced && !state.off) {
             item {
                 ClickablePreference(
                     title = stringResource(R.string.kernel_advanced),

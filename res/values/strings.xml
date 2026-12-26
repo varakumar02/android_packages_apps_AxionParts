@@ -419,6 +419,10 @@
     <string name="kernel_governor_ondemand">Jumps to the highest speed when busy</string>
     <string name="kernel_governor_load">Follows how busy the cores are</string>
     <string name="kernel_battery_saver_summary">Battery Saver is on. This profile is paused or limited until you turn it off.</string>
+    <string name="kernel_off_title">Kernel settings are turned off</string>
+    <string name="kernel_off_summary">The phone failed to start twice, so it now uses the normal setup of this device. Your settings are kept.</string>
+    <string name="kernel_off_undo">Turn on again</string>
+    <string name="kernel_off_undo_summary">Uses your saved settings. Reset to defaults instead if you are not sure.</string>
     <string name="kernel_storage_network">Storage and network</string>
     <string name="kernel_io_scheduler">I/O scheduler</string>
     <string name="kernel_tcp_congestion">TCP congestion control</string>

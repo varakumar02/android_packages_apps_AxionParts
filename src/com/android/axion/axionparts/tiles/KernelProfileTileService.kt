@@ -68,7 +68,7 @@ class KernelProfileTileService : TileService() {
         // The tile may be unbound right after the tap, and a tap can come before the first refresh
         scope.launch(NonCancellable) {
             state.refresh()
-            if (state.hasProfiles) {
+            if (state.hasProfiles && !state.off) {
                 val profiles = PROFILES + AxKernelManager.PROFILE_CUSTOM
                 val next = profiles[(profiles.indexOf(state.profile) + 1) % profiles.size]
                 state.save(AxKernelManager.SETTING_PROFILE, next)

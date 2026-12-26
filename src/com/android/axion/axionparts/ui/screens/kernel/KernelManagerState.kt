@@ -102,6 +102,7 @@ internal class KernelManagerState(private val resolver: ContentResolver) {
      */
     val profile: String
         get() {
+            if (off) return AxKernelManager.PROFILE_DEFAULT
             val chosen = saved[AxKernelManager.SETTING_PROFILE]
             val custom =
                 chosen == null &&
@@ -122,6 +123,10 @@ internal class KernelManagerState(private val resolver: ContentResolver) {
                 AxKernelManager.PAUSED_BATTERY_SAVER -> R.string.kernel_battery_saver_summary
                 else -> null
             }
+
+    /** The service does not use what is saved, because the phone failed to start with it. */
+    val off: Boolean
+        get() = saved[AxKernelManager.SETTING_OFF] == "1"
 
     /** Profile per package: what the user made of it, or the list of the device. */
     val appProfiles: Map<String, String>
@@ -240,6 +245,7 @@ internal class KernelManagerState(private val resolver: ContentResolver) {
                 AxKernelManager.SETTING_CPU_LIMITS,
                 AxKernelManager.SETTING_GPU_LIMITS,
                 AxKernelManager.SETTING_APP_PROFILES,
+                AxKernelManager.SETTING_OFF,
             )
         val WRITTEN_BY_SERVICE =
             listOf(

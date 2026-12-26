@@ -418,7 +418,14 @@
     <string name="kernel_governor_conservative">Speeds up slowly, step by step</string>
     <string name="kernel_governor_ondemand">Jumps to the highest speed when busy</string>
     <string name="kernel_governor_load">Follows how busy the cores are</string>
+    <string name="kernel_heat_protection">Heat protection</string>
+    <string name="kernel_heat_protection_summary">Stops keeping the CPU and GPU fast while the phone is hot</string>
+    <string name="kernel_heat_protection_performance">Uses Balanced while the phone is hot, then goes back to Performance</string>
+    <string name="kernel_hot_summary">The phone is hot. Higher speeds are paused until it cools down.</string>
     <string name="kernel_battery_saver_summary">Battery Saver is on. This profile is paused or limited until you turn it off.</string>
+    <string name="kernel_hot_title">Your phone is hot</string>
+    <string name="kernel_hot_performance">Performance is paused. Balanced is used until the phone cools down.</string>
+    <string name="kernel_hot_custom">The higher speeds of your Custom profile are paused until the phone cools down.</string>
     <string name="kernel_off_title">Kernel settings are turned off</string>
     <string name="kernel_off_summary">The phone failed to start twice, so it now uses the normal setup of this device. Your settings are kept.</string>
     <string name="kernel_off_undo">Turn on again</string>

@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
 import com.android.axion.axionparts.ui.screens.kernel.AppProfiles
 import com.android.axion.axionparts.ui.screens.kernel.CustomProfile
+import com.android.axion.axionparts.ui.screens.kernel.HeatProtection
 import com.android.axion.axionparts.ui.screens.kernel.KernelManagerState
 import com.android.axion.axionparts.ui.screens.kernel.PROFILES
 import com.android.axion.axionparts.ui.screens.kernel.namedOptions
@@ -163,6 +164,12 @@ private fun MainPage(state: KernelManagerState, onOpen: (Page) -> Unit) {
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
         )
         Spacer(Modifier.height(4.dp))
+        if (
+            chosen == AxKernelManager.PROFILE_PERFORMANCE ||
+                chosen == AxKernelManager.PROFILE_CUSTOM
+        ) {
+            HeatProtection(state)
+        }
         if (chosen == AxKernelManager.PROFILE_CUSTOM) CustomProfile(state)
     }
 

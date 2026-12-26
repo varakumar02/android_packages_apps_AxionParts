@@ -26,10 +26,23 @@ import android.content.Intent
 import com.android.axion.axionparts.ui.screens.kernel.profileIcon
 import com.android.internal.kernel.AxKernelManager
 
-/** Shows what the Kernel Manager service has to tell. */
+/** Shows what the Kernel Manager service has to tell: a pause for the heat, or settings turned off. */
 class KernelNoticeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
+            AxKernelManager.ACTION_HEAT ->
+                if (intent.getBooleanExtra(AxKernelManager.EXTRA_HOT, false)) {
+                    val profile = intent.getStringExtra(AxKernelManager.EXTRA_PROFILE)
+                    show(
+                        context,
+                        ID_HEAT,
+                        R.string.kernel_hot_title,
+                        if (profile == AxKernelManager.PROFILE_CUSTOM) R.string.kernel_hot_custom
+                        else R.string.kernel_hot_performance,
+                    )
+                } else {
+                    context.getSystemService(NotificationManager::class.java)?.cancel(ID_HEAT)
+                }
             AxKernelManager.ACTION_TURNED_OFF ->
                 show(context, ID_OFF, R.string.kernel_off_title, R.string.kernel_off_summary)
         }
@@ -68,6 +81,7 @@ class KernelNoticeReceiver : BroadcastReceiver() {
 
     private companion object {
         const val CHANNEL = "kernel_manager"
+        const val ID_HEAT = 4701
         const val ID_OFF = 4702
     }
 }

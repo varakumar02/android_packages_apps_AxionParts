@@ -116,10 +116,15 @@ internal class KernelManagerState(private val resolver: ContentResolver) {
             }
         }
 
+    /** Raised speeds are paused while the phone is hot, unless this is off. */
+    val heatProtection: Boolean
+        get() = saved[AxKernelManager.SETTING_HEAT_PROTECTION] != "0"
+
     /** Why the profile is not fully used right now, or null. */
     val pausedSummary: Int?
         get() =
             when (saved[AxKernelManager.SETTING_PAUSED]) {
+                AxKernelManager.PAUSED_HEAT -> R.string.kernel_hot_summary
                 AxKernelManager.PAUSED_BATTERY_SAVER -> R.string.kernel_battery_saver_summary
                 else -> null
             }
@@ -245,6 +250,7 @@ internal class KernelManagerState(private val resolver: ContentResolver) {
                 AxKernelManager.SETTING_CPU_LIMITS,
                 AxKernelManager.SETTING_GPU_LIMITS,
                 AxKernelManager.SETTING_APP_PROFILES,
+                AxKernelManager.SETTING_HEAT_PROTECTION,
                 AxKernelManager.SETTING_OFF,
             )
         val WRITTEN_BY_SERVICE =

@@ -16,7 +16,10 @@
 
 package com.android.axion.axionparts
 
+import android.content.ComponentName
+import android.content.Intent
 import android.os.Bundle
+import android.service.quicksettings.TileService
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -24,11 +27,23 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import com.android.axion.axionparts.tiles.KernelProfileTileService
+import com.android.axion.axionparts.tiles.PcModeTileService
 import com.android.axion.axionparts.ui.DashboardScreen
 import com.android.axion.axionparts.ui.theme.AxionPartsTheme
 import com.google.android.material.color.DynamicColors
 
 class DashboardActivity : ComponentActivity() {
+
+    /** The page of the quick settings tile that was held. */
+    private fun tileScreen(): String? {
+        val tile = intent.getParcelableExtra(Intent.EXTRA_COMPONENT_NAME, ComponentName::class.java)
+        return when (tile?.className) {
+            KernelProfileTileService::class.java.name -> "kernel_manager"
+            PcModeTileService::class.java.name -> "pcmode"
+            else -> null
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,6 +72,7 @@ class DashboardActivity : ComponentActivity() {
             "com.android.axion.axionparts.action.RAM_PLUS" -> "ram_plus"
             "com.android.axion.axionparts.ACTION_APP_OPTIMIZATION" -> "app_optimization"
             "com.android.axion.axionparts.action.DEVICE_EXTRAS" -> "device_extras"
+            TileService.ACTION_QS_TILE_PREFERENCES -> tileScreen()
             else -> null
         }
 

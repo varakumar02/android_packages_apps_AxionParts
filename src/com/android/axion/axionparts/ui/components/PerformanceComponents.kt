@@ -198,7 +198,7 @@ fun FrequencySlider(
 
 private const val HZ_THRESHOLD = 10_000_000
 
-private fun Int.toMhz(): Int =
+internal fun Int.toMhz(): Int =
     if (this >= HZ_THRESHOLD) this / 1_000_000 else this / 1_000
 
 private fun Int.coerceFrequencyValue(

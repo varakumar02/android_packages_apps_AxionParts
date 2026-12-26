@@ -69,6 +69,7 @@
             android:name=".KernelNoticeReceiver"
             android:exported="false">
             <intent-filter>
+                <action android:name="com.android.axion.axionparts.action.KERNEL_HEAT" />
                 <action android:name="com.android.axion.axionparts.action.KERNEL_TURNED_OFF" />
             </intent-filter>
         </receiver>

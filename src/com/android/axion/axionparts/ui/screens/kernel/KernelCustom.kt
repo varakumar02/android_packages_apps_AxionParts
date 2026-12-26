@@ -42,6 +42,30 @@ private const val USERSPACE = "userspace"
 /** Stays at the lowest speed whatever the load is, so the phone can hardly be used. */
 private const val POWERSAVE = "powersave"
 
+/** For the profiles that raise speeds: whether they stop doing so while the phone is hot. */
+@Composable
+internal fun HeatProtection(state: KernelManagerState) {
+    PreferenceGroup {
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.kernel_heat_protection),
+                summary = stringResource(
+                        if (state.profile == AxKernelManager.PROFILE_PERFORMANCE) {
+                            R.string.kernel_heat_protection_performance
+                        } else {
+                            R.string.kernel_heat_protection_summary
+                        }
+                    ),
+                checked = state.heatProtection,
+                onCheckedChange = {
+                    state.save(AxKernelManager.SETTING_HEAT_PROTECTION, if (it) null else "0")
+                },
+            )
+        }
+    }
+    Spacer(Modifier.height(16.dp))
+}
+
 /** The custom profile: how the CPU picks its speed, and the range it may use. */
 @Composable
 internal fun CustomProfile(state: KernelManagerState) {
